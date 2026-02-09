@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMECA RANK 2026 - Quiz Results</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Animated Header -->
+        <div class="header">
+            <h1 class="animated-title">SMECA RANK 2026</h1>
+            <p class="subtitle">Powered by Geniusera</p>
+        </div>
+
+        <!-- School Login Form -->
+        <div class="form-container" id="loginForm">
+            <div class="card">
+                <h2>School Access Portal</h2>
+                <p class="instruction">Enter your school PIN to access results</p>
+                
+                <form id="schoolLoginForm">
+                    <div class="form-group">
+                        <label for="schoolSelect">Select Your School</label>
+                        <select id="schoolSelect" required>
+                            <option value="">-- Select School --</option>
+                            <option value="St. Paul's Academy">St. Paul's Academy</option>
+                            <option value="Odoben Roman Catholic JHS">Odoben Roman Catholic JHS</option>
+                            <option value="Odoben Presby Girls">Odoben Presby Girls</option>
+                            <option value="Odoben Presby Boys">Odoben Presby Boys</option>
+                            <option value="Odoben Methodist JHS">Odoben Methodist JHS</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="schoolPin">School PIN</label>
+                        <input type="password" id="schoolPin" placeholder="Enter your school PIN" required>
+                    </div>
+
+                    <div class="error-message" id="loginError"></div>
+
+                    <button type="submit" class="btn-primary">Access Results</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Results Check Page -->
+        <div class="form-container hidden" id="resultsPage">
+            <div class="card">
+                <div class="school-info" id="schoolInfo"></div>
+                
+                <h2>Check Student Results</h2>
+                <p class="instruction">Enter student index number to view results</p>
+
+                <form id="studentSearchForm">
+                    <div class="form-group">
+                        <label for="indexNumber">Student Index Number</label>
+                        <input type="text" id="indexNumber" placeholder="e.g., 001 or GSR/26/001" required>
+                    </div>
+
+                    <div class="error-message" id="searchError"></div>
+
+                    <button type="submit" class="btn-primary">Check Result</button>
+                    <button type="button" class="btn-secondary" id="logoutBtn">Logout</button>
+                </form>
+            </div>
+
+            <!-- Result Display -->
+            <div class="result-card hidden" id="resultCard">
+                <div class="result-header">
+                    <h3>Student Result</h3>
+                </div>
+                <div class="result-body" id="resultBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
